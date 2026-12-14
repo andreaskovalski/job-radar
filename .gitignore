@@ -1,0 +1,5 @@
+config.toml
+inbox/
+state/
+__pycache__/
+.venv/
