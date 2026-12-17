@@ -326,7 +326,9 @@ def fetch_pages(ctx):
             except Exception as e:
                 warn(f"pages {list_url}", e)
                 break
-            links += [u for u in (p.get("base", "") + f for f in found) if u not in links]
+            for u in (p.get("base", "") + f for f in found):
+                if u not in links:  # a page often links the same job twice (title and "apply")
+                    links.append(u)
         for u in links[:ctx.page_cap]:
             key = f"{company}-{u.rstrip('/').rsplit('/', 1)[-1]}"
             if f"pages:{key}" in ctx.seen:
