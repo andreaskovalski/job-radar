@@ -1,4 +1,5 @@
 # Copy to config.toml and edit. All patterns are case-insensitive Python regular expressions.
+# This example looks for senior front-end roles (Angular / React / TypeScript), remote or in Poland.
 
 # Available: justjoin, solid, ats, pages, remoteok, remotive, wwr, freehire, hn
 sources = ["justjoin", "solid", "ats", "pages", "remoteok", "remotive", "wwr", "freehire", "hn"]
@@ -6,26 +7,29 @@ sources = ["justjoin", "solid", "ats", "pages", "remoteok", "remotive", "wwr", "
 [filter]
 days = 30
 # An ad is kept if the title matches keep_title OR its tags/body match keep_body.
-keep_title = 'python|back[\s-]?end|data engineer'
-keep_body = '\b(python|django|fastapi)\b'
+keep_title = 'front[\s-]?end|angular|react|typescript|ui engineer|web developer'
+keep_body = '\b(angular|react|typescript|rxjs|next\.js)\b'
 # Applied to sitemap URL slugs before any offer page is downloaded.
-keep_slug = 'python|back-?end|django|fastapi|data-engineer'
+keep_slug = 'front-?end|angular|react|typescript|javascript|fullstack|full-stack'
 # Ads are dropped when the location or the text matches these.
 bad_location = '\b(us|usa|united states|canada)\b[^,]*\b(only|based|residents?)\b'
-exclude_text = 'on-?site only|100% on-?site|fully on-?site|praca (wyłącznie |tylko )?stacjonarn'
+# The last alternative is Polish for "on-site work only".
+exclude_text = 'on-?site only|100% on-?site|fully on-?site|\bjunior\b|praca (wyłącznie |tylko )?stacjonarn'
 page_cap = 100        # offer pages per source per run
 delay_seconds = 1.0   # pause between requests
 max_chars = 4000      # description length kept in ad.md
 
 [wwr]
-categories = ["back-end", "full-stack"]
+categories = ["front-end", "full-stack"]
 
 [freehire]
-queries = ["python"]
+queries = ["angular", "react", "frontend"]
+# Each filter is a query string added to the search.
 filters = ["countries=pl", "regions=eu,global&work_mode=remote"]
 skip_sources = ["linkedin", "justjoin", "solidjobs"]
 
 [hn]
+# Without a region, every remote post passes.
 region = '\b(europe(an)?|EU|EMEA|CET|worldwide|global(ly)?|anywhere)\b'
 
 # Companies whose careers page runs on a public ATS API: greenhouse, lever, recruitee, workable.
